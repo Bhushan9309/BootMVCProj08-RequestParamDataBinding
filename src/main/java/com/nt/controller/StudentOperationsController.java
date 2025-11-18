@@ -1,5 +1,9 @@
 package com.nt.controller;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -14,11 +18,31 @@ public class StudentOperationsController {
 		return "show_result";
 	}*/
 	
-	@GetMapping("/data")
+	/*@GetMapping("/data")
 	public String process(@RequestParam (required = false) Integer  sno,
-			                           @RequestParam(required = false)  String sname) {
+			                           @RequestParam(required = false,defaultValue= "RRR")  String sname) {
 		System.out.println("StudentOperationsController.process()");
 		System.out.println(sno+ "============="+sname);
+		//return LVN
+		return "show_result";
+	}*/
+	/*@GetMapping("/data")
+	public String process(@RequestParam  Integer  sno,
+			                           @RequestParam String sname,
+			                            @RequestParam String[] sadd,
+			                            @RequestParam (name="sadd")List<String> saddList,
+			                            @RequestParam (name="sadd")Set<String> saddSet) {
+		System.out.println("StudentOperationsController.process()");
+		System.out.println(sno+ "......."+sname+"............"+Arrays.toString(sadd)+"........"+saddList+"--------"+saddSet);
+		//return LVN
+		return "show_result";
+	}*/
+	@GetMapping("/data")
+	public String process(@RequestParam  Integer  sno,
+			                           @RequestParam String sname,
+			                            @RequestParam String sadd) {
+		System.out.println("StudentOperationsController.process()");
+		System.out.println(sno+ "-------"+sname+"------"+sadd);
 		//return LVN
 		return "show_result";
 	}
